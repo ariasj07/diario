@@ -1,0 +1,44 @@
+[
+    {
+        "title": "Diputada Rocío Alfaro propone que el Estado opere rutas abandonadas sin margen de ganancia, fije y regule precios.",
+        "file": "diputada-rocio-alfaro-propone-que-el-estado-opere-rutas-abandonadas-sin-margen-de-ganancia-fije y-regule-precios.html",
+        "image_caption": "Diputada Rocío Alfaro Molina",
+        "author": "Josué Arias Gauna",
+        "date": "19 de febrero del 2026 13:19",
+        "tags": ["nacional", "asamblea"],
+        "unique_category": "nacional",
+        "type": "Redacción",
+        "description": "Esto por medio del proyecto de ley 25404, donde se proponen diversas políticas y reformas con el fin de garantizar que todas las personas en el territorio nacional cuenten con acceso a lo que mencionan, derecho esencial de transporte",
+        "image_url": "https://elmundo.cr/wp-content/uploads/2024/07/Rocio-Alfaro-Frente-Amplio-1.jpg",
+        "bio": "Estudiante de Economía. Entusiasta de las políticas públicas y la libertad.",
+        "show": true
+    },
+    {
+        "title": "Dólar se vende en ₡468 en casas de cambio: implicaciones de un tipo de cambio bajo",
+        "file": "dolar-se-vende-en-minimo-historico-19-2-2026.html",
+        "image_caption": "Diputada Rocío Alfaro Molina",
+        "author": "Josué Arias Gauna",
+        "date": "19 de febrero del 2026 18:19",
+        "tags": ["nacional", "economia"],
+        "unique_category": "economia",
+        "type": "Redacción",
+        "description": "El tipo de cambio del dólar este 19 de febrero ha llegado a un mínimo histórico, el tipo de cambio de compra de referencia, anunciado por el Banco Central de Costa Rica (BCCR) se posicionó en 474.09 colones por dólar. Un monto no visto desde inicios del 2005.",
+        "image_url": "https://www.elfinancierocr.com/resizer/v2/5NHR4KD3DNHFDBPDIF7MNKJKNA.jpg?smart=true&auth=05bb2e4b66b3816de6b9bdc9464e0f3cc873a8bf5c468060af98096effd675c8&width=6720&height=4480",
+        "bio": "Estudiante de Economía. Entusiasta de las políticas públicas y la libertad.",
+        "show": true
+    },
+    {
+        "title": "BCCR interviene en MONEX comprando más de 39 millones de dólares tras un mínimo histórico en el tipo de cambio",
+        "file": "bccr-interviene-en-monex-19-2-2026-39-millones-usd.html",
+        "image_caption": "Banco Central de Costa Rica, San José",
+        "author": "Redacción",
+        "date": "20 de febrero del 2026 00:00",
+        "tags": ["nacional", "economia"],
+        "unique_category": "economia",
+        "type": "Redacción",
+        "description": "El pasado 19 de febrero el BCCR intervino con una operación de más de USD39.000.000 tras una tendencia bajista en el tipo de cambio.",
+        "image_url": "https://semanariouniversidad.com/wp-content/uploads/2024/10/BCCR.jpg",
+        "bio": "Equipo económico de Capital CR",
+        "show": false
+    }
+]

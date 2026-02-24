@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ section_selected }} — Capital CR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --black: #111111;
+            --white: #f8f7f4;
+            --mid: #888;
+            --border: #d8d8d4;
+            --bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Fira Sans', sans-serif;
+            background: var(--bg);
+            color: var(--black);
+            line-height: 1;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ══ HEADER (si no viene del include) ══ */
+        .site-header {
+            background: #fff;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .site-header-top {
+            width: 70%;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 0 12px;
+        }
+
+        .site-logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            color: var(--black);
+            text-decoration: none;
+        }
+
+        .site-logo span {
+            display: inline-block;
+            background: var(--black);
+            color: #fff;
+            padding: 1px 6px;
+            margin-left: 2px;
+            font-weight: 700;
+        }
+
+        .header-nav {
+            display: flex;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .header-nav a {
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--mid);
+            text-decoration: none;
+            transition: color 0.12s;
+        }
+
+        .header-nav a:hover {
+            color: var(--black);
+        }
+
+        .btn-subscribe-header {
+            font-family: 'Fira Sans', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            padding: 8px 16px;
+            background: var(--black);
+            color: #fff;
+            border: 1px solid var(--black);
+            cursor: pointer;
+            transition: all 0.12s;
+        }
+
+        .btn-subscribe-header:hover {
+            background: #fff;
+            color: var(--black);
+        }
+
+        /* ══ TOPBAR ══ */
+        .topbar {
+            border-bottom: 1px solid var(--border);
+            padding: 9px 0;
+            margin-bottom: 40px;
+        }
+
+        .topbar-inner {
+            width: 70%;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            color: var(--mid);
+            font-weight: 500;
+        }
+
+        .topbar-inner span {
+            color: var(--border);
+        }
+
+        /* ══ LAYOUT ══ */
+        .page-body {
+            width: 70%;
+            margin: 0 auto;
+            padding-top: 40px;
+            padding-bottom: 80px;
+            display: grid;
+            grid-template-columns: 1fr 256px;
+            gap: 52px;
+            align-items: start;
+        }
+
+        .container {
+            min-width: 0;
+            position: relative;
+        }
+
+        /* ══ SECTION TITLE ══ */
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+            padding-bottom: 14px;
+            border-bottom: 3px solid var(--black);
+            margin-bottom: 0;
+        }
+
+        /* ══ POST LIST ══ */
+        .recientes {
+            padding: 0 0 60px;
+        }
+
+        .list-post {
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            gap: 16px;
+            padding: 18px 0;
+            border-bottom: 1px solid var(--border);
+            align-items: start;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .list-post:last-child {
+            border-bottom: none;
+        }
+
+        .list-post-img {
+            width: 120px;
+            height: 80px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .list-post-body {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            min-width: 0;
+        }
+
+        .list-post-tags {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .list-post-tag {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 3px 7px;
+            background: var(--black);
+            color: #fff;
+        }
+
+        .list-post-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            line-height: 1.3;
+            padding-block: 2px;
+        }
+
+        .list-post:hover .list-post-title {
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        .list-post-meta {
+            font-size: 11px;
+            color: var(--mid);
+        }
+
+        /* ══ SUBSCRIBE ══ */
+        .subscribe {
+            max-width: 70%;
+            margin-top: 14px;
+            padding-top: 36px;
+        }
+
+        .subscribe h2 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            letter-spacing: -0.01em;
+        }
+
+        .subscribe p {
+            font-size: 13.5px;
+            color: var(--mid);
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+
+        .subscribe-row {
+            display: block;
+            max-width: 400px;
+        }
+
+        .subscribe-row form {
+            display: flex;
+            width: 100%;
+        }
+
+        input[type="email"] {
+            flex: 1;
+            min-width: 0;
+            padding: 10px 13px;
+            font-family: 'Fira Sans', sans-serif;
+            font-size: 13.5px;
+            border: 1px solid #bbb;
+            border-right: none;
+            outline: none;
+            background: #fff;
+            color: var(--black);
+            transition: border-color 0.12s;
+        }
+
+        input[type="email"]:focus {
+            border-color: var(--black);
+        }
+
+        button[type="submit"] {
+            padding: 10px 18px;
+            font-family: 'Fira Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            background: var(--black);
+            color: #fff;
+            border: 1px solid var(--black);
+            cursor: pointer;
+            transition: all 0.12s;
+            white-space: nowrap;
+        }
+
+        .subscribe button:hover {
+            background: #fff;
+            color: var(--black);
+        }
+
+        /* ══ FOOTER ══ */
+        .site-footer {
+            background: var(--black);
+            color: #aaa;
+        }
+
+        .footer-top {
+            width: 70%;
+            margin: 0 auto;
+            padding: 44px 0 32px;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        .footer-brand .site-logo {
+            color: #fff;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .footer-brand .site-logo span {
+            background: #fff;
+            color: var(--black);
+        }
+
+        .footer-brand p {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #aaa;
+            max-width: 210px;
+        }
+
+        .footer-col h4 {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #fff;
+            margin-bottom: 14px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .footer-col ul a {
+            font-size: 13px;
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.12s;
+        }
+
+        .footer-col ul a:hover {
+            color: #fff;
+        }
+
+        .footer-bottom {
+            width: 70%;
+            margin: 0 auto;
+            padding: 16px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-bottom p {
+            font-size: 11.5px;
+            color: #666;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 18px;
+        }
+
+        .footer-bottom-links a {
+            font-size: 11.5px;
+            color: #666;
+            text-decoration: none;
+            transition: color 0.12s;
+        }
+
+        .footer-bottom-links a:hover {
+            color: #ccc;
+        }
+
+        /* ══ RESPONSIVE ══ */
+        @media (max-width: 1024px) {
+            .site-header-top, .topbar-inner, .page-body, .footer-top, .footer-bottom { width: 90%; }
+            .page-body { grid-template-columns: 1fr 220px; gap: 36px; }
+            .subscribe { max-width: 100%; }
+            .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+            .footer-brand { grid-column: 1 / -1; }
+        }
+
+        @media (max-width: 768px) {
+            .site-header-top, .topbar-inner, .page-body, .footer-top, .footer-bottom { width: 92%; }
+            .header-nav { display: none; }
+            .site-header-top { padding: 14px 0 10px; }
+            .page-body { grid-template-columns: 1fr; gap: 0; padding-bottom: 60px; }
+            .sidebar { position: static; border-top: 1px solid var(--border); padding-top: 40px; }
+            .subscribe { max-width: 100%; }
+            .subscribe-row { max-width: 100%; }
+            .footer-top { grid-template-columns: 1fr 1fr; gap: 28px; padding: 36px 0 28px; }
+            .footer-brand { grid-column: 1 / -1; }
+            .footer-bottom { flex-direction: column; gap: 10px; align-items: flex-start; }
+        }
+
+        @media (max-width: 480px) {
+            .site-header-top, .topbar-inner, .page-body, .footer-top, .footer-bottom { width: 94%; }
+            .list-post { grid-template-columns: 90px 1fr; }
+            .list-post-img { width: 90px; height: 65px; }
+            .footer-top { grid-template-columns: 1fr; }
+            .footer-bottom-links { flex-wrap: wrap; gap: 12px; }
+            .subscribe-row form { flex-direction: column; }
+            input[type="email"] { border-right: 1px solid #bbb; border-bottom: none; width: 100%; }
+            .subscribe button { width: 100%; }
+        }
+
+        #alert-flashed {
+            position: absolute;
+            top: 0;
+            right: 0;
+            padding-inline: 8px;
+            padding-block: 6px;
+            background-color: black;
+            color: #fff;
+            transition: all 200ms;
+        }
+    </style>
+</head>
+
+<body>
+
+    {% include 'header.html' %}
+
+    <!-- ══ PAGE BODY ══ -->
+    <div class="page-body">
+
+        <main class="container">
+
+            <h2 class="section-title">{{ section_selected }}</h2>
+
+            <div class="recientes">
+                {% if data_selection %}
+                    {% for post in data_selection %}
+                        <a href="/posts/{{ post.file }}" class="list-post">
+                            <img class="list-post-img" src="{{ post.image_url }}" alt="{{ post.title }}">
+                            <div class="list-post-body">
+                                <div class="list-post-tags">
+                                    {% for tag in post.tags %}
+                                    <span class="list-post-tag">{{ tag }}</span>
+                                    {% endfor %}
+                                </div>
+                                <p class="list-post-title">{{ post.title }}</p>
+                                <p class="list-post-meta">{{ post.date }} &nbsp;·&nbsp; {{ post.type }}</p>
+                            </div>
+                        </a>
+                    {% endfor %}
+                {% endif %}
+            </div>
+
+            <div class="subscribe">
+                <h2>Suscríbase al boletín</h2>
+                <p>Novedades del país, economía y política, directo a su correo.</p>
+                <div class="subscribe-row">
+                    <form action="/suscribe" method="post">
+                        <input type="email" name="email" required placeholder="nombre@email.com">
+                        <input type="hidden" name="origin" value="{{ section_selected }}">
+                        <button type="submit">Suscribirme</button>
+                    </form>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- ══ SIDEBAR ══ -->
+        {% include "_sidebar.html" %}
+
+    </div>
+
+    <!-- ══ FOOTER ══ -->
+    {% include "_footer.html" %}
+
+</body>
+
+</html>

@@ -1,0 +1,17 @@
+    <!-- ══ HEADER ══ -->
+    <header class="site-header">
+        <div class="site-header-top">
+            <a href="/" class="site-logo">Capital <span>CR</span></a>
+            <nav>
+            <ul class="header-nav">
+                <li><a href="{{ url_for('selection', id='nacional') }}">Nacional</a></li>
+                <li><a href="{{ url_for('selection', id='economia') }}">Economía</a></li>
+                <li><a href="{{ url_for('selection', id='asamblea') }}">Asamblea</a></li>
+                <li><a href="{{ url_for('selection', id='opinion') }}">Opinión</a></li>
+                <li><a href="{{ url_for('selection', id='internacional') }}">internacional</a></li>
+            </ul>
+            </nav>
+            <button class="btn-subscribe-header">Suscribirse</button>
+        </div>
+
+    </header>

@@ -1,0 +1,8 @@
+WARNING:werkzeug: * Debugger is active!
+INFO:werkzeug: * Debugger PIN: 801-196-691
+INFO:root:2026-02-19 14:20:50.977698 | 127.0.0.1 | GET /posts/diputada-rocio-alfaro-propone-que-el-estado-opere-rutas-abandonadas-sin-margen-de-ganancia-fije y-regule-precios.html/ | 200
+INFO:werkzeug:127.0.0.1 - - [19/Feb/2026 14:20:50] "GET /posts/diputada-rocio-alfaro-propone-que-el-estado-opere-rutas-abandonadas-sin-margen-de-ganancia-fije%20y-regule-precios.html/ HTTP/1.1" 200 -
+INFO:root:2026-02-19 14:20:51.204872 | 127.0.0.1 | GET /static/user_photos/josue-arias-gauna.png | 304
+INFO:werkzeug:127.0.0.1 - - [19/Feb/2026 14:20:51] "[36mGET /static/user_photos/josue-arias-gauna.png HTTP/1.1[0m" 304 -
+INFO:werkzeug: * Detected change in 'C:\\Users\\jaria\\Downloads\\practice_math\\app.py', reloading
+INFO:werkzeug: * Detected change in 'C:\\Users\\jaria\\Downloads\\practice_math\\app.py', reloading

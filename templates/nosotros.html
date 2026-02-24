@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía para publicar opinión — Capital CR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --black: #111111;
+            --white: #f8f7f4;
+            --mid: #888;
+            --border: #d8d8d4;
+            --bg: #ffffff;
+        }
+
+        .content strong {
+            font-weight: 600;
+            color: var(--black);
+        }
+
+        .content a,
+        .content a:visited,
+        .content a:hover,
+        .content a:active {
+            color: #cf0000;
+        }
+
+        .content ul,
+        .content ol {
+            max-width: 70%;
+            padding-left: 0;
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .content ul li,
+        .content ol li {
+            font-size: 1.03rem;
+            line-height: 1.78;
+            font-weight: 400;
+            color: #1e1e1e;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .content ul li::before {
+            content: '—';
+            position: absolute;
+            left: 0;
+            color: var(--mid);
+        }
+
+        .content ol {
+            counter-reset: item;
+        }
+
+        .content ol li {
+            counter-increment: item;
+        }
+
+        .content ol li::before {
+            content: counter(item) '.';
+            position: absolute;
+            left: 0;
+            color: var(--mid);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        body {
+            font-family: 'Fira Sans', sans-serif;
+            background: var(--bg);
+            color: var(--black);
+            line-height: 1;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .site-header {
+            background: #fff;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .site-header-top {
+            width: 70%;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 0 12px;
+        }
+
+        .site-logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            color: var(--black);
+            text-decoration: none;
+        }
+
+        .site-logo span {
+            display: inline-block;
+            background: var(--black);
+            color: #fff;
+            padding: 1px 6px;
+            margin-left: 2px;
+            font-weight: 700;
+        }
+
+        .header-nav {
+            display: flex;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .header-nav a {
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--mid);
+            text-decoration: none;
+            transition: color 0.12s;
+        }
+
+        .header-nav a:hover {
+            color: var(--black);
+        }
+
+        .btn-subscribe-header {
+            font-family: 'Fira Sans', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            padding: 8px 16px;
+            background: var(--black);
+            color: #fff;
+            border: 1px solid var(--black);
+            cursor: pointer;
+            transition: all 0.12s;
+        }
+
+        .btn-subscribe-header:hover {
+            background: #fff;
+            color: var(--black);
+        }
+
+        .topbar {
+            border-bottom: 1px solid var(--border);
+            padding: 9px 0;
+            margin-bottom: 40px;
+        }
+
+        .topbar-inner {
+            width: 70%;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            color: var(--mid);
+            font-weight: 500;
+        }
+
+        .topbar-inner span {
+            color: var(--border);
+        }
+
+        .page-body {
+            width: 70%;
+            margin: 0 auto;
+            padding-bottom: 80px;
+            display: grid;
+            grid-template-columns: 1fr 256px;
+            gap: 52px;
+            align-items: start;
+        }
+
+        .container {
+            min-width: 0;
+            position: relative;
+        }
+
+        .tags {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 18px;
+        }
+
+        .tag {
+            font-size: 10px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-weight: 700;
+            padding: 4px 9px;
+            background: var(--black);
+            color: #fff;
+        }
+
+        h1 {
+            font-size: 2.35rem;
+            font-weight: 700;
+            line-height: 1.13;
+            max-width: 74%;
+            margin-bottom: 14px;
+            letter-spacing: -0.02em;
+        }
+
+        .byline {
+            font-size: 12.5px;
+            color: var(--mid);
+            font-weight: 400;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            justify-content: space-between;
+            max-width: 70%;
+        }
+
+        .hero-wrap {
+            margin-bottom: 32px;
+        }
+
+        .hero-wrap img {
+            display: block;
+            width: 100%;
+            max-width: 520px;
+            height: 300px;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .hero-caption {
+            margin-top: 7px;
+            font-size: 11.5px;
+            color: var(--mid);
+            font-style: italic;
+        }
+
+        .lead-divider {
+            width: 32px;
+            height: 3px;
+            background: var(--black);
+            margin-bottom: 26px;
+        }
+
+        .content {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .content p {
+            max-width: 70%;
+            font-size: 1.03rem;
+            line-height: 1.78;
+            font-weight: 400;
+            color: #1e1e1e;
+        }
+
+        .content p .semibold {
+            font-weight: 600;
+        }
+
+        .content h2 {
+            max-width: 70%;
+            font-size: 1.8rem;
+            font-weight: 600;
+            line-height: 1.25;
+            letter-spacing: -0.01em;
+            margin-top: 12px;
+            margin-bottom: -4px;
+        }
+
+        .content h3 {
+            max-width: 70%;
+            font-size: 1.4rem;
+            font-weight: 500;
+            margin-top: 8px;
+            margin-bottom: -6px;
+        }
+
+        .content blockquote {
+            max-width: 70%;
+            margin: 6px 0;
+            padding: 18px 20px;
+            border-left: 3px solid #ccc;
+            background: #fff;
+        }
+
+        .content blockquote p {
+            max-width: 100%;
+            font-size: 1rem;
+            font-style: italic;
+            font-weight: 400;
+            color: #222;
+            line-height: 1.65;
+            margin: 0;
+        }
+
+        .content blockquote p::before {
+            content: none;
+        }
+
+        .content blockquote cite {
+            display: block;
+            margin-top: 10px;
+            font-size: 11.5px;
+            font-style: normal;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            color: var(--mid);
+        }
+
+        .content blockquote cite::before {
+            content: "— ";
+        }
+
+        .chart-wrap {
+            max-width: 70%;
+            margin: 8px 0;
+        }
+
+        .chart-wrap iframe {
+            width: 100%;
+            border: none;
+        }
+
+        .opinion-note {
+            max-width: 70%;
+            padding: 16px 18px;
+            background: #fff;
+            border-left: 3px solid var(--border);
+            margin: 44px 0;
+        }
+
+        .opinion-note p {
+            font-size: 12.5px;
+            line-height: 1.65;
+            color: #666;
+        }
+
+        .opinion-note a {
+            color: var(--black);
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        .author-card {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            max-width: 70%;
+            padding: 22px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .author-avatar {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            overflow: hidden;
+            flex-shrink: 0;
+            background: #ddd;
+        }
+
+        .author-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .author-info strong {
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+
+        .author-info p {
+            font-size: 12.5px;
+            color: var(--mid);
+            line-height: 1.5;
+        }
+
+        .subscribe {
+            max-width: 70%;
+            margin-top: 14px;
+            padding-top: 36px;
+        }
+
+        .subscribe h2 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            letter-spacing: -0.01em;
+            border: none;
+            padding: 0;
+            text-transform: none;
+        }
+
+        .subscribe p {
+            font-size: 13.5px;
+            color: var(--mid);
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+
+        /* FIX: subscribe-row es bloque; el form maneja el flex */
+        .subscribe-row {
+            display: block;
+            max-width: 400px;
+        }
+
+        .subscribe-row form {
+            display: flex;
+            width: 100%;
+        }
+
+        input[type="email"] {
+            flex: 1;
+            min-width: 0;
+            padding: 10px 13px;
+            font-family: 'Fira Sans', sans-serif;
+            font-size: 13.5px;
+            border: 1px solid #bbb;
+            border-right: none;
+            outline: none;
+            background: #fff;
+            color: var(--black);
+            transition: border-color 0.12s;
+        }
+
+        input[type="email"]:focus {
+            border-color: var(--black);
+        }
+
+        button[type="submit"] {
+            padding: 10px 18px;
+            font-family: 'Fira Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            background: var(--black);
+            color: #fff;
+            border: 1px solid var(--black);
+            cursor: pointer;
+            transition: all 0.12s;
+            white-space: nowrap;
+        }
+
+        .subscribe button:hover {
+            background: #fff;
+            color: var(--black);
+        }
+
+
+        .site-footer {
+            background: var(--black);
+            color: #aaa;
+        }
+
+        .footer-top {
+            width: 70%;
+            margin: 0 auto;
+            padding: 44px 0 32px;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        .footer-brand .site-logo {
+            color: #fff;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .footer-brand .site-logo span {
+            background: #fff;
+            color: var(--black);
+        }
+
+        .footer-brand p {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #aaa;
+            max-width: 210px;
+        }
+
+        .footer-col h4 {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #fff;
+            margin-bottom: 14px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .footer-col ul a {
+            font-size: 13px;
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.12s;
+        }
+
+        .footer-col ul a:hover {
+            color: #fff;
+        }
+
+        .footer-bottom {
+            width: 70%;
+            margin: 0 auto;
+            padding: 16px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-bottom p {
+            font-size: 11.5px;
+            color: #666;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 18px;
+        }
+
+        .footer-bottom-links a {
+            font-size: 11.5px;
+            color: #666;
+            text-decoration: none;
+            transition: color 0.12s;
+        }
+
+        .footer-bottom-links a:hover {
+            color: #ccc;
+        }
+
+        /* ══════════════════════
+           RESPONSIVE
+        ══════════════════════ */
+
+        @media (max-width: 1024px) {
+            .site-header-top, .topbar-inner, .page-body, .footer-top, .footer-bottom { width: 90%; }
+            .page-body { grid-template-columns: 1fr 220px; gap: 36px; }
+            h1 { font-size: 2rem; max-width: 100%; }
+            /* FIX: liberar todos los max-width 70% */
+            .byline,
+            .content p, .content h2, .content h3,
+            .content ul, .content ol, .content blockquote,
+            .chart-wrap, .opinion-note, .author-card, .subscribe { max-width: 100%; }
+            .content h2 { font-size: 2rem !important; }
+            .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+            .footer-brand { grid-column: 1 / -1; }
+        }
+
+        @media (max-width: 768px) {
+            .site-header-top, .topbar-inner, .page-body, .footer-top, .footer-bottom { width: 92%; }
+            .header-nav { display: none; }
+            .site-header-top { padding: 14px 0 10px; }
+            .page-body { grid-template-columns: 1fr; gap: 0; padding-bottom: 60px; }
+            .sidebar { position: static; border-top: 1px solid var(--border); padding-top: 40px; }
+            h1 { font-size: 1.7rem; }
+            /* FIX: byline no se encoge */
+            .byline { max-width: 100%; flex-wrap: nowrap; white-space: nowrap; overflow: hidden; }
+            .content p { font-size: 1rem; max-width: 100%; }
+            .content h2 { font-size: 1.15rem !important; max-width: 100%; }
+            .content h3, .content ul, .content ol, .content blockquote,
+            .chart-wrap, .opinion-note, .author-card, .subscribe { max-width: 100%; }
+            /* FIX: subscribe-row a ancho completo */
+            .subscribe-row { max-width: 100%; }
+            .hero-wrap img { max-width: 100%; height: 220px; }
+            .footer-top { grid-template-columns: 1fr 1fr; gap: 28px; padding: 36px 0 28px; }
+            .footer-brand { grid-column: 1 / -1; }
+            .footer-bottom { flex-direction: column; gap: 10px; align-items: flex-start; }
+        }
+
+        @media (max-width: 480px) {
+            .site-header-top, .topbar-inner, .page-body, .footer-top, .footer-bottom { width: 94%; }
+            h1 { font-size: 1.45rem; }
+            .tags { flex-wrap: wrap; }
+            .footer-top { grid-template-columns: 1fr; }
+            .footer-bottom-links { flex-wrap: wrap; gap: 12px; }
+            /* FIX: form en columna en móvil pequeño */
+            .subscribe-row form { flex-direction: column; }
+            input[type="email"] { border-right: 1px solid #bbb; border-bottom: none; width: 100%; }
+            .subscribe button { width: 100%; }
+        }
+
+        #alert-flashed {
+            position: absolute;
+            top: 0;
+            right: 0;
+            padding-inline: 8px;
+            padding-block: 6px;
+            background-color: black;
+            color: #fff;
+            transition: all 200ms;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ══ HEADER ══ -->
+    <header class="site-header">
+        <div class="site-header-top">
+            <a href="/" class="site-logo">Capital <span>CR</span></a>
+            <nav>
+                <ul class="header-nav">
+                    <li><a href="#">Nacional</a></li>
+                    <li><a href="#">Economía</a></li>
+                    <li><a href="#">Política</a></li>
+                    <li><a href="#">Opinión</a></li>
+                    <li><a href="#">Internacional</a></li>
+                </ul>
+            </nav>
+            <button class="btn-subscribe-header">Suscribirse</button>
+        </div>
+
+        <div class="topbar">
+            <div class="topbar-inner">
+            </div>
+        </div>
+
+        <!-- ══ PAGE BODY ══ -->
+        <div class="page-body">
+
+            <main class="container">
+                <div class="content">
+                    <h1>Sobre nosotros</h1>
+                    <p>Somos un medio de comunicación costarricense enfocado en cubrir escencialmente economía, política, políticas públicas, internacionales y principalmente, nacionales. Tenemos una fuerte convicción por brindar no solo noticias, sino análisis, retrospectivas y contenido de calidad para que pueda el lector estar más que solo informado sobre lo que ocurre internacionalmente y como mencionamos, principalmente nacionalmente.</p>
+                    <p>Contamos con diversas secciones <a href="">nacional</a>, <a href="">economía</a>, <a href="">política</a>, <a href="">internacional</a> y <a href="">opinión</a>. Este último es un espacio para todas las voces. En <a href="/opinion-guia">esta guía</a> puede leer como públicar un articulo de opinión.</p>
+                </div>
+
+                <div style="margin-top: 48px;"></div>
+
+                <div class="subscribe">
+                    <h2>Suscríbase al boletín</h2>
+                    <p>Novedades del país, economía y política, directo a su correo.</p>
+                    <div class="subscribe-row">
+                        <form action="/suscribe" method="post">
+                            <input type="email" name="email" required placeholder="nombre@email.com">
+                            <input type="hidden" name="origin" value="opinion-guia">
+                            <button type="submit">Suscribirme</button>
+                        </form>
+                    </div>
+                </div>
+
+            </main>
+
+            <!-- ══ SIDEBAR ══ -->
+            {% include "_sidebar.html" %}
+
+        </div>
+
+        <!-- ══ FOOTER ══ -->
+        {% include "_footer.html" %}
+        <script>
+            function copyUrl(e) {
+                e.preventDefault();
+                const btn = document.getElementById('share-btn');
+                navigator.clipboard.writeText(window.location.href).then(() => {
+                    btn.innerHTML = '¡Copiado!';
+                    btn.style.color = 'var(--black)';
+                    setTimeout(() => {
+                        btn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>';
+                        btn.style.color = 'var(--mid)';
+                    }, 2000);
+                });
+            }
+        </script>
+</body>
+
+</html>
